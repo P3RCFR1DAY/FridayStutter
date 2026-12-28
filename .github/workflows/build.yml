@@ -1,1 +1,13 @@
-
+name: Build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v1
+      - run: cmake -B build
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v1
+        with:
+          name: FridayStutter-windows
+          path: build/FridaySutter_artefacts/Release/VST3
